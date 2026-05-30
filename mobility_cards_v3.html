@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>미래모빌리티 IT융합 카드뉴스 v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#c8d0e0;font-family:'Noto Sans KR',sans-serif;padding:40px 20px}
+.wrap{display:flex;flex-direction:column;gap:40px;align-items:center}
+.page-title{text-align:center;font-size:18px;font-weight:700;color:#333;margin-bottom:8px}
+
+/* 카드 */
+.card{width:1080px;height:1080px;background:#4285F4;overflow:hidden;position:relative;display:flex;flex-direction:column;flex-shrink:0}
+.deco-tr{position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,0.055);top:-90px;right:-90px}
+.deco-bl{position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.045);bottom:-50px;left:-50px}
+
+/* 헤더 */
+.hdr{flex-shrink:0;padding:52px 72px 32px;display:flex;align-items:flex-start;position:relative;z-index:2}
+.hdr-right{display:flex;align-items:center;gap:24px}
+.num-circle{width:108px;height:108px;border-radius:50%;background:#34A853;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#fff;flex-shrink:0}
+.hdr-title{font-size:76px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-0.02em}
+.hdr-sub{font-size:24px;font-weight:400;color:rgba(255,255,255,0.65);margin-top:10px;line-height:1.5}
+.hdr-divider{width:calc(100% - 144px);height:3px;background:rgba(255,255,255,0.2);margin:0 72px;flex-shrink:0;position:relative;z-index:2}
+
+/* 바디 */
+.body{flex:1;padding:24px 72px 52px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2;overflow:hidden}
+
+/* 공통 박스 */
+.cbox{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.2);border-radius:18px;padding:28px 34px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.cbox.noflex{flex:none}
+.cbox-label{font-size:17px;font-weight:700;letter-spacing:.07em;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:10px}
+.cbox-ttl{font-size:32px;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.3}
+.cbox-body{font-size:30px;font-weight:500;color:#fff;line-height:1.6}
+
+/* 불릿 */
+.blist{display:flex;flex-direction:column;gap:18px}
+.brow{display:flex;align-items:flex-start;gap:18px}
+.bdot{width:12px;height:12px;border-radius:50%;background:#fff;flex-shrink:0;margin-top:14px}
+.btxt{font-size:32px;color:#fff;line-height:1.5;font-weight:400}
+.btxt b{color:#fff;font-weight:900}
+
+/* 행 레이아웃 */
+.row2{display:flex;gap:14px;flex:1}
+.row2>.cbox{flex:1}
+.row3{display:flex;gap:14px;flex:1}
+.row3>.cbox{flex:1}
+
+/* 금액 */
+.amount-box{background:#1a3d7c;border-radius:18px;padding:36px 44px;flex:none}
+.amount-label{font-size:20px;font-weight:700;color:rgba(255,255,255,0.7);margin-bottom:8px}
+.amount-num{font-size:96px;font-weight:900;color:#fff;line-height:1}
+.amount-note{font-size:22px;color:rgba(255,255,255,0.65);margin-top:10px}
+
+/* 스텝 */
+.step-table{display:flex;flex-direction:column;height:100%}
+.step-row{display:flex;align-items:flex-start;gap:20px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.1);flex:1}
+.step-row:last-child{border-bottom:none}
+.step-key{font-size:24px;font-weight:700;color:#fff;min-width:150px;flex-shrink:0;padding-top:2px}
+.step-val{font-size:24px;color:rgba(255,255,255,0.85);line-height:1.6}
+
+/* 배지 */
+.badge-navy{background:#1a3d7c;color:#fff;border-radius:16px;padding:26px 32px;font-size:30px;font-weight:700;text-align:center;flex:none;display:flex;align-items:center;justify-content:center}
+.badge-navy-outline{background:rgba(26,61,124,0.35);border:2.5px solid #1a3d7c;color:#fff;border-radius:16px;padding:28px 32px;font-size:28px;font-weight:700;text-align:center;flex:none;line-height:1.6;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.badge-warn{background:rgba(180,30,30,0.25);border:2px solid #ff6b6b;color:#ffaaaa;border-radius:16px;padding:26px 32px;font-size:28px;font-weight:700;text-align:center;flex:none}
+
+/* 2컬럼 */
+.col2-wrap{display:flex;gap:14px;flex:1}
+.col2-box{flex:1;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.col2-label{font-size:18px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:.06em}
+.col2-ttl{font-size:38px;font-weight:900;color:#fff}
+.col2-desc{font-size:22px;color:rgba(255,255,255,0.8);line-height:1.65;margin-top:8px}
+.plus-sign{font-size:56px;font-weight:900;color:#fff;align-self:center;flex-shrink:0}
+
+/* 문서 그리드 */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}
+.doc-item{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:0 22px;font-size:28px;font-weight:600;color:#fff;text-align:center;line-height:1.4;display:flex;align-items:center;justify-content:center}
+
+/* 조건 */
+.cond-wrap{display:flex;flex-direction:column;gap:20px;height:100%}
+.cond-row{display:flex;align-items:flex-start;gap:20px;flex:1}
+.cond-circle{width:52px;height:52px;border-radius:50%;background:#34A853;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;flex-shrink:0;margin-top:4px}
+.cond-key{font-size:30px;font-weight:700;color:#fff;margin-bottom:8px}
+.cond-items{font-size:22px;color:rgba(255,255,255,0.85);line-height:1.75}
+
+/* 태그 (문의 카드 스타일) */
+.org-tags{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+.org-tag{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:16px 28px;font-size:22px;font-weight:600;color:#fff}
+
+/* 큰 태그 (01번 카드) */
+.big-tags{display:flex;gap:14px;flex:1}
+.big-tag{flex:1;background:#1a3d7c;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff}
+
+/* 하단 바 */
+.bottom-bar{height:7px;background:#34A853;flex-shrink:0;position:relative;z-index:2}
+
+/* 페이지 도트 */
+.page-dots{position:absolute;top:58px;right:72px;display:flex;gap:8px;align-items:center;z-index:10}
+.pd{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.3)}
+.pd.on{background:#fff;width:11px;height:11px}
+
+/* 커버 */
+.cover-inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px;position:relative;z-index:2;gap:36px}
+.cover-title{font-size:110px;font-weight:900;color:#fff;line-height:1.05;letter-spacing:-0.03em}
+.cover-title span{color:#fff;opacity:.85}
+.cover-sub-box{background:rgba(26,61,124,0.5);border-left:7px solid #fff;border-radius:0 16px 16px 0;padding:30px 38px}
+.cover-sub-txt{font-size:28px;font-weight:400;color:#fff;line-height:1.75}
+.cover-footer{display:flex;justify-content:space-between;align-items:center;padding:28px 80px;border-top:1px solid rgba(255,255,255,0.15);position:relative;z-index:2}
+.cover-org-wrap{display:flex;gap:16px;flex-wrap:wrap}
+.cover-org-tag{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:12px 24px;font-size:19px;font-weight:600;color:#fff}
+.cover-badge{background:#34A853;color:#fff;border-radius:10px;padding:12px 26px;font-size:19px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="page-title">미래모빌리티 IT융합 공정 고도화 지원사업 · 카드뉴스 전체 미리보기 (11장)</div>
+<div class="wrap">
+
+<!-- ══ 커버 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="cover-inner">
+    <div class="cover-title">IT융합<br>공정 고도화<br><span>지원사업</span></div>
+    <div class="cover-sub-box">
+      <div class="cover-sub-txt">지역 내 미래모빌리티 기업과 IT기업을 대상으로,<br>미래차 전환을 위한 기업 경쟁력 제고와<br>청년 일자리 창출 활성화</div>
+    </div>
+    <div class="cover-org-wrap">
+      <span class="cover-org-tag">고용노동부</span>
+      <span class="cover-org-tag">대구광역시</span>
+      <span class="cover-org-tag">(사)대구경북첨단벤처기업연합회</span>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div style="font-size:19px;color:rgba(255,255,255,0.45)">미래모빌리티 IT융합 동반성장</div>
+    <div class="cover-badge">2026 지원사업</div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 01 사업목적 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">01</div>
+      <div><div class="hdr-title">사업목적</div><div class="hdr-sub">미래모빌리티 IT융합 동반성장 지원사업</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="cbox noflex" style="padding:30px 34px">
+      <div class="cbox-ttl" style="font-size:34px;margin-bottom:0">미래모빌리티 전환을 위한 <b style="color:#fff;font-weight:900">기업 경쟁력 강화 + 청년 일자리 창출 활성화!</b></div>
+    </div>
+    <div class="cbox noflex" style="padding:24px 34px">
+      <div class="blist">
+        <div class="brow"><div class="bdot"></div><div class="btxt">지역 미래모빌리티 기업과 <b>IT기업을 대상</b>으로</div></div>
+        <div class="brow"><div class="bdot"></div><div class="btxt">미래차 전환을 위한 <b>기업 경쟁력 제고</b></div></div>
+        <div class="brow"><div class="bdot"></div><div class="btxt"><b>청년 일자리 창출</b> 활성화</div></div>
+      </div>
+    </div>
+    <div class="big-tags">
+      <div class="big-tag">미래모빌리티</div>
+      <div class="big-tag">IT융합</div>
+      <div class="big-tag">동반성장</div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 02 신청자격 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">02</div>
+      <div><div class="hdr-title">신청자격</div><div class="hdr-sub">대구 소재 기업이라면 신청 가능!</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="cbox" style="flex:1.2">
+      <div class="blist">
+        <div class="brow"><div class="bdot"></div><div class="btxt"><b>대구 소재 기업</b>이라면 신청 가능!</div></div>
+        <div class="brow"><div class="bdot"></div><div class="btxt">연내 <b>고용계획</b>이 있는 기업</div></div>
+        <div class="brow"><div class="bdot"></div><div class="btxt"><b>미래모빌리티 산업군</b> 분야 해당 기업</div></div>
+      </div>
+    </div>
+    <div class="badge-navy-outline" style="flex:1;font-size:30px">
+      <span style="font-size:34px;font-weight:900;margin-bottom:10px">⚠ 컨소시엄 구성 필수!</span>
+      <span style="font-size:26px;font-weight:500;color:rgba(255,255,255,0.85)">도입기업(미래모빌리티) + 공급기업(IT) 2개사 이상</span>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 03 컨소시엄 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">03</div>
+      <div><div class="hdr-title">컨소시엄구성</div><div class="hdr-sub">2개사 이상 컨소시엄 구성 후 1개 과제로 신청</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="col2-wrap">
+      <div class="col2-box">
+        <div class="col2-label">도입기업</div>
+        <div class="col2-ttl">제조기업</div>
+        <div class="col2-desc">공정개선·고도화·스마트공장 유지보수 지원이 필요한 기업</div>
+      </div>
+      <div class="plus-sign">+</div>
+      <div class="col2-box">
+        <div class="col2-label">공급기업</div>
+        <div class="col2-ttl">IT 솔루션 기업</div>
+        <div class="col2-desc">ICT · IoT · AI<br>빅데이터 · 로봇<br>디지털 분야 기업</div>
+      </div>
+    </div>
+    <div class="badge-navy" style="flex:1;font-size:32px">2개사 이상 컨소시엄 구성 후 1개 과제로 신청</div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 04 지원규모 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">04</div>
+      <div><div class="hdr-title">지원 규모 & 금액</div><div class="hdr-sub">컨소시엄당 지원금액</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="amount-box" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div class="amount-label">컨소시엄당 지원금액</div>
+      <div class="amount-num">38,500천원</div>
+      <div class="amount-note">VAT 별도 / 기업 부담금 10% 이상</div>
+    </div>
+    <div class="row3" style="flex:1">
+      <div class="cbox" style="flex:1;align-items:center;text-align:center">
+        <div class="cbox-label">선정 규모</div>
+        <div class="cbox-body" style="font-size:36px;font-weight:900;text-align:center">컨소시엄</div>
+      </div>
+      <div class="cbox" style="flex:1;align-items:center;text-align:center">
+        <div class="cbox-label">지원 기간</div>
+        <div class="cbox-body" style="font-size:32px;font-weight:900;text-align:center">협약일 ~<br>2026.10.31</div>
+      </div>
+      <div class="cbox" style="flex:1;align-items:center;text-align:center">
+        <div class="cbox-label">지급 방식</div>
+        <div class="cbox-body" style="font-size:36px;font-weight:900;text-align:center">100%<br>사후정산</div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 05 지원내용 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">05</div>
+      <div><div class="hdr-title">지원내용</div><div class="hdr-sub">IT융합 공정 고도화를 위한 맞춤 지원</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="cbox" style="flex:1">
+      <div class="step-key" style="font-size:26px;margin-bottom:6px">공정개선</div>
+      <div class="step-val" style="font-size:30px">시스템 개발·도입</div>
+    </div>
+    <div class="cbox" style="flex:1">
+      <div class="step-key" style="font-size:26px;margin-bottom:6px">공정고도화</div>
+      <div class="step-val" style="font-size:30px">설비 개선 지원</div>
+    </div>
+    <div class="cbox" style="flex:1">
+      <div class="step-key" style="font-size:26px;margin-bottom:6px">스마트공장</div>
+      <div class="step-val" style="font-size:30px">유지보수 지원</div>
+    </div>
+    <div class="cbox" style="flex:1">
+      <div class="step-key" style="font-size:26px;margin-bottom:6px">기술 자문</div>
+      <div class="step-val" style="font-size:30px">공정 고도화 기술 자문</div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 06 지원조건 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">06</div>
+      <div><div class="hdr-title">지원조건</div><div class="hdr-sub">채용 약정 및 재직자 교육 이수 필수</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="cbox" style="flex:2.5">
+      <div class="cond-wrap">
+        <div class="cond-row" style="flex:1.5">
+          <div class="cond-circle">1</div>
+          <div style="flex:1">
+            <div class="cond-key">채용 약정</div>
+            <div class="cond-items">· 컨소시엄당 4명 이상 채용(정규직)<br>· 고용보험 가입<br>· 3개월 이상 근속 / 주 30시간 이상<br>· 컨소시엄 참여기업 중 채용</div>
+          </div>
+        </div>
+        <div class="cond-row" style="flex:1">
+          <div class="cond-circle">2</div>
+          <div style="flex:1">
+            <div class="cond-key">재직자 교육</div>
+            <div class="cond-items">· 전기차 모터 특화단지 재직자 교육 이수 필수</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="badge-warn" style="flex:1;display:flex;align-items:center;justify-content:center;font-size:30px">⚠ 채용 약정 미이행 시 사업비 미지급</div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 07 추진절차 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">07</div>
+      <div><div class="hdr-title">추진절차</div><div class="hdr-sub">단계별 절차를 확인하세요</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="cbox" style="flex:1;padding:20px 34px">
+      <div class="step-table">
+        <div class="step-row"><div class="step-key">모집공고</div><div class="step-val">홈페이지 공고문 게시 및 신청서 다운로드</div></div>
+        <div class="step-row"><div class="step-key">지원신청</div><div class="step-val">이메일 접수 후 우편 및 방문 제출</div></div>
+        <div class="step-row"><div class="step-key">선정평가</div><div class="step-val">선정평가위원회 (서류·발표 평가)</div></div>
+        <div class="step-row"><div class="step-key">결과통보·협약</div><div class="step-val">선정 결과 통보 및 협약 진행</div></div>
+        <div class="step-row"><div class="step-key">수행·성과관리</div><div class="step-val">① 견적서 제출 및 심사<br>② 소요비용 선집행 및 과제 수행<br>③ 지원금 지급 신청<br>④ 제출 증빙 적격 시 지급<br>※ 100% 사후정산</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 08 제출서류 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">08</div>
+      <div><div class="hdr-title">제출서류</div><div class="hdr-sub">도입기업이 일괄 취합하여 제출</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="doc-grid" style="flex:2">
+      <div class="doc-item">지원신청서</div>
+      <div class="doc-item">지원사업 이행확약서</div>
+      <div class="doc-item">개인정보 이용동의서</div>
+      <div class="doc-item">채용약정서</div>
+      <div class="doc-item">상세 사업계획서</div>
+      <div class="doc-item">사업자등록증,<br>재무제표 등</div>
+    </div>
+    <div class="badge-navy" style="flex:1;font-size:30px">도입기업이 일괄 취합하여 제출</div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 09 신청방법 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">09</div>
+      <div><div class="hdr-title">신청방법</div><div class="hdr-sub">제출기간: 2026년 4월 17일(금) 18시까지</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="cbox" style="flex:1">
+      <div class="cond-wrap">
+        <div class="cond-row">
+          <div class="cond-circle">1</div>
+          <div style="flex:1"><div class="cond-key">홈페이지에서 서식 다운로드 및 작성</div></div>
+        </div>
+        <div class="cond-row" style="flex:2">
+          <div class="cond-circle">2</div>
+          <div style="flex:1">
+            <div class="cond-key">이메일 접수 후 우편 및 방문 제출</div>
+            <div class="cond-items" style="margin-top:10px">
+              서식 다운로드 : www.tvba.or.kr [메뉴:사업공고]<br>
+              이메일 : venture@tvba.or.kr<br>
+              주소 : (41256) 대구광역시 동구 동대구로 481, 대구지식서비스센터 2층<br>
+              접수처 : (사)대구경북첨단벤처기업연합회 사업기획팀 이남걸 주임연구원
+            </div>
+          </div>
+        </div>
+        <div class="cond-row">
+          <div class="cond-circle">3</div>
+          <div style="flex:1"><div class="cond-key">제출기간 : 2026년 4월 17일(금) 18시까지 도착분에 한함</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ══ 10 문의 ══ -->
+<div class="card">
+  <div class="deco-tr"></div><div class="deco-bl"></div>
+  <div class="page-dots"><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd"></div><div class="pd on"></div></div>
+  <div class="hdr">
+    <div class="hdr-right">
+      <div class="num-circle">10</div>
+      <div><div class="hdr-title">문의 및 접수안내</div><div class="hdr-sub">(사)대구경북첨단벤처기업연합회 사무국</div></div>
+    </div>
+  </div>
+  <div class="hdr-divider"></div>
+  <div class="body">
+    <div class="cbox" style="flex:1">
+      <div class="step-table">
+        <div class="step-row"><div class="step-key">소속</div><div class="step-val">(사)대구경북첨단벤처기업연합회 사무국</div></div>
+        <div class="step-row"><div class="step-key">담당자</div><div class="step-val">김민수 수석연구원 / 이남걸 주임연구원</div></div>
+        <div class="step-row"><div class="step-key">연락처</div><div class="step-val">TEL. 053-742-1774<br>venture@tvba.or.kr</div></div>
+        <div class="step-row"><div class="step-key">주소</div><div class="step-val">(우)41256 대구광역시 동구 동대구로 481<br>대구지식서비스센터 2F</div></div>
+      </div>
+    </div>
+    <div class="org-tags">
+      <span class="org-tag">고용노동부</span>
+      <span class="org-tag">대구광역시</span>
+      <span class="org-tag">(사)대구경북첨단벤처기업연합회</span>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</div>
+
+</div>
+</body>
+</html>
